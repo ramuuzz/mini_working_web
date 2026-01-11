@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Room - Google Meet Clone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+    <div class="room-container">
+        <div class="video-grid" id="video-grid">
+            <!-- Local video will be inserted here -->
+        </div>
+
+        <div class="controls-bar">
+            <button class="control-btn" id="mic-btn" onclick="toggleMic()">
+                <span class="material-icons">mic</span>
+            </button>
+            <button class="control-btn" id="camera-btn" onclick="toggleCamera()">
+                <span class="material-icons">videocam</span>
+            </button>
+            <button class="control-btn danger" onclick="leaveRoom()">
+                <span class="material-icons">call_end</span>
+            </button>
+            <button class="control-btn" id="screen-btn" onclick="toggleScreenShare()">
+                <span class="material-icons">screen_share</span>
+            </button>
+            <div class="room-info" style="color: white; margin-left: 1rem;">
+                Room ID: <span id="room-id-display">...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/ui.js"></script>
+    <script src="js/websocket.js"></script>
+    <script src="js/webrtc.js"></script>
+    <script>
+        // Initialize meeting on load
+        const urlParams = new URLSearchParams(window.location.search);
+        const roomId = urlParams.get('room');
+        const userId = 'user_' + Math.floor(Math.random() * 10000);
+
+        if (!roomId) {
+            alert('No room ID specified!');
+            window.location.href = 'index.html';
+        } else {
+            document.getElementById('room-id-display').innerText = roomId;
+            initMeeting(roomId, userId);
+        }
+
+        async function initMeeting(room, user) {
+            await startLocalStream();
+            connectWebSocket(room, user);
+        }
+    </script>
+</body>
+
+</html>

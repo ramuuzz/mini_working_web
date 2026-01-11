@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Meet Clone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="landing-container">
+        <header>
+            <div class="logo">
+                <img src="https://www.gstatic.com/meet/google_meet_horizontal_wordmark_2020q4_1x_icon_124_40_2373e79660dabbf194273d27aa7ee1f5.png" alt="Google Meet">
+                <span>Clone</span>
+            </div>
+            <div class="header-controls">
+                <span>08:45 PM • Tue, Jan 8</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="hero-text">
+                <h1>Premium video meetings. Now free for everyone.</h1>
+                <p>We re-engineered the service we built for secure business meetings, Google Meet, to make it free and available for all.</p>
+                
+                <div class="action-buttons">
+                    <button id="createRoomBtn" class="btn-primary">
+                        <span class="icon">+</span> New meeting
+                    </button>
+                    <div class="join-input-container">
+                        <input type="text" id="roomIdInput" placeholder="Enter a code or link">
+                        <button id="joinRoomBtn" class="btn-ghost" disabled>Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Placeholder for hero image -->
+                <div class="video-grid-placeholder">
+                    <div class="placeholder-tile"></div>
+                    <div class="placeholder-tile"></div>
+                    <div class="placeholder-tile"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        const API_URL = 'http://localhost:8000';
+
+        document.getElementById('roomIdInput').addEventListener('input', (e) => {
+            document.getElementById('joinRoomBtn').disabled = !e.target.value;
+            if(e.target.value) {
+                document.getElementById('joinRoomBtn').classList.remove('btn-ghost');
+                document.getElementById('joinRoomBtn').classList.add('btn-text');
+            } else {
+                document.getElementById('joinRoomBtn').classList.add('btn-ghost');
+                document.getElementById('joinRoomBtn').classList.remove('btn-text');
+            }
+        });
+
+        document.getElementById('createRoomBtn').addEventListener('click', async () => {
+            try {
+                const response = await fetch(`${API_URL}/api/rooms`, { method: 'POST' });
+                const data = await response.json();
+                window.location.href = `room.html?room=${data.room_id}`;
+            } catch (error) {
+                console.error('Error creating room:', error);
+                alert('Failed to connect to backend. Is it running?');
+            }
+        });
+
+        document.getElementById('joinRoomBtn').addEventListener('click', () => {
+            const roomId = document.getElementById('roomIdInput').value;
+            if (roomId) {
+                window.location.href = `room.html?room=${roomId}`;
+            }
+        });
+    </script>
+</body>
+</html>
